@@ -33,31 +33,6 @@ class Field(AbstractExtractor):
     def __repr__(self) -> str:
         return f"{self.__class__.__name__}({self.extractor!r}, default={self.default!r}, is_many={self.is_many})"
 
-    def extract(self, element: Any) -> Any:
-        """
-        Extract the wanted data.
-        """
-        rv = self.extractor.extract(element)
-        if not isinstance(rv, list):
-            if self.is_many:
-                warnings.warn(
-                    f"Expr of {self!r} conflict wiht parameter is_many=True",
-                    UserWarning,
-                )
-
-            return rv
-
-        if self.is_many:
-            return [self._extract(r) for r in rv]
-
-        if not rv:
-            if self.default is sentinel:
-                raise ExtractError(self, element)
-
-            return self.default
-
-        return self._extract(rv[0])
-
     def _extract(self, element: Any) -> Any:
         return element
 
