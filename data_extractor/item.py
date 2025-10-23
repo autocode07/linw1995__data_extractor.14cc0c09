@@ -17,6 +17,9 @@ class Field(AbstractExtractor):
     Extract data by cooperating with extractor.
     """
 
+    def __repr__(self) -> str:
+        return f"{self.__class__.__name__}({self.extractor!r}, default={self.default!r}, is_many={self.is_many})"
+
     def __init__(
         self,
         extractor: AbstractExtractor,
@@ -29,9 +32,6 @@ class Field(AbstractExtractor):
         self.extractor = extractor
         self.default = default
         self.is_many = is_many
-
-    def __repr__(self) -> str:
-        return f"{self.__class__.__name__}({self.extractor!r}, default={self.default!r}, is_many={self.is_many})"
 
     def extract(self, element: Any) -> Any:
         """
