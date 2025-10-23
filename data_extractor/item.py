@@ -69,12 +69,6 @@ class Item(Field):
 
     def _extract(self, element: Any) -> Any:
         rv = {}
-        for field in self.field_names():
-            try:
-                rv[field] = getattr(self, field).extract(element)
-            except ExtractError as exc:
-                exc._append(extractor=self)
-                raise exc
 
         return rv
 
