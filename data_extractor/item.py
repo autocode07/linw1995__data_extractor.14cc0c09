@@ -37,7 +37,6 @@ class Field(AbstractExtractor):
         """
         Extract the wanted data.
         """
-        rv = self.extractor.extract(element)
         if not isinstance(rv, list):
             if self.is_many:
                 warnings.warn(
